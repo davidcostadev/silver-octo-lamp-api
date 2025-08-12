@@ -33,6 +33,17 @@ export class PostsController {
     return this.postsService.findAll();
   }
 
+  @Get(':id')
+  async getById(@Param('id') id: string) {
+    const post = await this.postsService.getById(id);
+
+    if (!post) {
+      throw new NotFoundException('Post not found');
+    }
+
+    return post;
+  }
+
   @Get(':id/comments')
   async getCommentsByPostId(@Param('id') id: string) {
     const post = await this.postsService.getById(id);
