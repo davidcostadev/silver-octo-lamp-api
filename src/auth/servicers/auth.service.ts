@@ -4,7 +4,7 @@ import { PrismaService } from 'src/prisma/prisma.service';
 import { AuthLoginInput } from '../inputs/auth-login.input';
 import { AuthRegisterInput } from '../inputs/auth-register.input';
 import * as bcrypt from 'bcryptjs';
-import { AuthUserResponse } from '../models/auth.models';
+import { AuthUserResponse } from '../dtos/auth.dto';
 import { omit } from 'lodash';
 
 @Injectable()

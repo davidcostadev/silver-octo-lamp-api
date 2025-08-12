@@ -12,11 +12,4 @@ export type RequestWithMaybeUser = Request & {
   user?: AuthenticatedUserContext;
 };
 
-type AuthUser = Omit<User, 'password'>;
-
-export interface AuthUserResponse {
-  token: string;
-  user: AuthUser;
-}
-
 export type { JwtPayload } from '../jwt.strategy';
