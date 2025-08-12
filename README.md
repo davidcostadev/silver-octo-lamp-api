@@ -9,7 +9,6 @@ docker-compose up -d
 using pgweb
 
 - http://localhost:8888/
--
 
 ## Project setup
 
@@ -24,21 +23,10 @@ $ cp .env.example .env
 # development
 $ pnpm run dev
 
+- http://localhost:3000
+
 # production mode
 $ pnpm run start:prod
-```
-
-## Run tests
-
-```bash
-# unit tests
-$ pnpm run test
-
-# e2e tests
-$ pnpm run test:e2e
-
-# test coverage
-$ pnpm run test:cov
 ```
 
 ## Development
