@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { PaginationDto } from 'src/common/dtos/pagination.dto';
+import { CommentsWithUserAndGuestDto } from 'src/comments/dtos/comments.dto';
 
 export class PostDto {
   @ApiProperty()
@@ -16,6 +17,11 @@ export class PostDto {
 
   @ApiProperty()
   updatedAt: Date;
+}
+
+export class PostWithCommentsDto extends PostDto {
+  @ApiProperty({ type: [CommentsWithUserAndGuestDto] })
+  comments: CommentsWithUserAndGuestDto[];
 }
 
 export class PostListDto {

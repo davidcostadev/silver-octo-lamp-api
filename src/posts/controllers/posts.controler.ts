@@ -22,8 +22,14 @@ import { CommentCreateBothInput } from 'src/comments/inputs/commentCreate.input'
 import { JwtOptionalAuthGuard } from 'src/auth/jwt-optional.guard';
 import { hasGuestInfo } from 'src/guests/utils/hasGuestInfo';
 import { PostsQueryParams } from '../inputs/postsQueryParams.input';
-import { PostListDto } from '../dtos/postsResponse.dto';
-import { ApiExtraModels } from '@nestjs/swagger';
+import {
+  PostDto,
+  PostListDto,
+  PostWithCommentsDto,
+} from '../dtos/postsResponse.dto';
+import { ApiExtraModels, ApiResponse } from '@nestjs/swagger';
+import { CommentDto, CommentsListDto } from 'src/comments/dtos/comments.dto';
+import { CommentsQueryParams } from 'src/comments/inputs/commentsQueryParams.input';
 
 @ApiExtraModels(PostsQueryParams, PostListDto)
 @Controller('posts')
@@ -34,12 +40,22 @@ export class PostsController {
   ) {}
 
   @Get()
+  @ApiResponse({
+    status: 200,
+    description: 'The posts',
+    type: PostListDto,
+  })
   async findAll(@Query() query: PostsQueryParams): Promise<PostListDto> {
     return await this.postsService.findAll(query);
   }
 
   @Get(':id')
-  async getById(@Param('id') id: string) {
+  @ApiResponse({
+    status: 200,
+    description: 'The post',
+    type: PostWithCommentsDto,
+  })
+  async getById(@Param('id') id: string): Promise<PostWithCommentsDto> {
     const post = await this.postsService.getById(id);
 
     if (!post) {
@@ -50,18 +66,25 @@ export class PostsController {
   }
 
   @Get(':id/comments')
-  async getCommentsByPostId(@Param('id') id: string) {
-    const post = await this.postsService.getById(id);
-
-    if (!post) {
-      throw new NotFoundException('Post not found');
-    }
-
-    return post.comments;
+  @ApiResponse({
+    status: 200,
+    description: 'The comments',
+    type: CommentsListDto,
+  })
+  async getCommentsByPostId(
+    @Param('id') id: string,
+    @Query() query: CommentsQueryParams,
+  ): Promise<CommentsListDto> {
+    return await this.postsService.getCommentsByPostIdPaginated(id, query);
   }
 
   @Post()
   @UseGuards(JwtAuthGuard)
+  @ApiResponse({
+    status: 201,
+    description: 'The post',
+    type: PostDto,
+  })
   async create(@Body() body: PostCreateInput, @Req() req: RequestWithUser) {
     const { userId } = req.user;
     return this.postsService.create({
@@ -76,6 +99,11 @@ export class PostsController {
 
   @Post(':id/comments')
   @UseGuards(JwtOptionalAuthGuard)
+  @ApiResponse({
+    status: 201,
+    description: 'The comment',
+    type: CommentDto,
+  })
   async createComment(
     @Param('id') id: string,
     @Body() body: CommentCreateBothInput,
