@@ -8,6 +8,7 @@ import {
   UseGuards,
   BadRequestException,
   NotFoundException,
+  Query,
 } from '@nestjs/common';
 import { PostsService } from '../servicers/posts.service';
 import { CommentsService } from 'src/comments/servicers/comments.service';
@@ -20,7 +21,11 @@ import {
 import { CommentCreateBothInput } from 'src/comments/inputs/commentCreate.input';
 import { JwtOptionalAuthGuard } from 'src/auth/jwt-optional.guard';
 import { hasGuestInfo } from 'src/guests/utils/hasGuestInfo';
+import { PostsQueryParams } from '../inputs/postsQueryParams.input';
+import { PostListDto } from '../dtos/postsResponse.dto';
+import { ApiExtraModels } from '@nestjs/swagger';
 
+@ApiExtraModels(PostsQueryParams, PostListDto)
 @Controller('posts')
 export class PostsController {
   constructor(
@@ -29,8 +34,8 @@ export class PostsController {
   ) {}
 
   @Get()
-  async findAll() {
-    return this.postsService.findAll();
+  async findAll(@Query() query: PostsQueryParams): Promise<PostListDto> {
+    return await this.postsService.findAll(query);
   }
 
   @Get(':id')

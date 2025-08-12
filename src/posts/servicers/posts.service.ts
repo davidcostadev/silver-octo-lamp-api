@@ -1,6 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from 'src/prisma/prisma.service';
 import { Prisma } from '@prisma/client';
+import { PostsQueryParams } from '../inputs/postsQueryParams.input';
+import { PostListDto } from '../dtos/postsResponse.dto';
 
 @Injectable()
 export class PostsService {
@@ -8,12 +10,31 @@ export class PostsService {
     this.prisma = prisma;
   }
 
-  findAll() {
-    return this.prisma.blogPost.findMany({
-      include: {
-        comments: true,
+  async findAll({
+    orderBy,
+    limit = 10,
+    page = 1,
+  }: PostsQueryParams): Promise<PostListDto> {
+    const skip = (page - 1) * limit;
+
+    const [data, total] = await Promise.all([
+      this.prisma.blogPost.findMany({
+        skip,
+        take: limit,
+        orderBy: this._getOrderBy(orderBy),
+      }),
+      this.prisma.blogPost.count(),
+    ]);
+
+    return {
+      data,
+      pagination: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
       },
-    });
+    };
   }
 
   getById(id: string) {
@@ -38,5 +59,15 @@ export class PostsService {
     return this.prisma.blogPost.create({
       data,
     });
+  }
+
+  _getOrderBy(
+    orderBy: PostsQueryParams['orderBy'],
+  ): Prisma.BlogPostOrderByWithRelationInput | undefined {
+    if (!orderBy) {
+      return undefined;
+    }
+
+    return { [orderBy.split('.')[0]]: orderBy.split('.')[1] };
   }
 }
