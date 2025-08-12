@@ -15,6 +15,7 @@ using pgweb
 
 ```bash
 $ pnpm install
+$ cp .env.example .env
 ```
 
 ## Compile and run the project
