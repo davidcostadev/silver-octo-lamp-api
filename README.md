@@ -1,9 +1,32 @@
 # Prosigliere rest blog api
 
-## Docker in development for database
+## Cut to the chase
 
 ```
 docker-compose up -d
+cp .env.example .env
+pnpm install
+pnpm prisma db push
+pnpm prisma generate
+pnpm dev
+http://localhost:3000/api/posts
+
+//swagger
+http://localhost:3000/docs
+```
+
+### Commands
+
+- [commands.md](./commands.md)
+
+---
+
+## Docker in development for database
+
+```
+
+docker-compose up -d
+
 ```
 
 using pgweb
