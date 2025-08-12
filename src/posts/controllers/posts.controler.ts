@@ -7,6 +7,7 @@ import {
   Req,
   UseGuards,
   BadRequestException,
+  NotFoundException,
 } from '@nestjs/common';
 import { PostsService } from '../servicers/posts.service';
 import { CommentsService } from 'src/comments/servicers/comments.service';
@@ -18,8 +19,6 @@ import {
 } from 'src/auth/models/auth.models';
 import { CommentCreateBothInput } from 'src/comments/inputs/commentCreate.input';
 import { JwtOptionalAuthGuard } from 'src/auth/jwt-optional.guard';
-import { GuestsService } from 'src/guests/servicers/guests.service';
-import { omit } from 'lodash';
 import { hasGuestInfo } from 'src/guests/utils/hasGuestInfo';
 
 @Controller('posts')
@@ -27,7 +26,6 @@ export class PostsController {
   constructor(
     private readonly postsService: PostsService,
     private readonly commentsService: CommentsService,
-    private readonly guestsService: GuestsService,
   ) {}
 
   @Get()
@@ -37,7 +35,13 @@ export class PostsController {
 
   @Get(':id/comments')
   async getCommentsByPostId(@Param('id') id: string) {
-    return this.commentsService.byPostId(id);
+    const post = await this.postsService.getById(id);
+
+    if (!post) {
+      throw new NotFoundException('Post not found');
+    }
+
+    return post.comments;
   }
 
   @Post()
@@ -61,6 +65,12 @@ export class PostsController {
     @Body() body: CommentCreateBothInput,
     @Req() req: RequestWithMaybeUser,
   ) {
+    const post = await this.postsService.getById(id);
+
+    if (!post) {
+      throw new NotFoundException('Post not found');
+    }
+
     if (req.user?.userId) {
       return this.commentsService.createUserComment(id, req.user.userId, body);
     }

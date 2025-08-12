@@ -16,6 +16,24 @@ export class PostsService {
     });
   }
 
+  getById(id: string) {
+    return this.prisma.blogPost.findUnique({
+      where: { id },
+      include: {
+        comments: {
+          include: {
+            guest: true,
+            user: {
+              omit: {
+                password: true,
+              },
+            },
+          },
+        },
+      },
+    });
+  }
+
   create(data: Prisma.BlogPostCreateInput) {
     return this.prisma.blogPost.create({
       data,
