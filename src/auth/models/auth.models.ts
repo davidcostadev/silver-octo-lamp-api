@@ -7,6 +7,11 @@ export interface AuthenticatedUserContext {
 
 export type RequestWithUser = Request & { user: AuthenticatedUserContext };
 
+// For routes where authentication is optional
+export type RequestWithMaybeUser = Request & {
+  user?: AuthenticatedUserContext;
+};
+
 type AuthUser = Omit<User, 'password'>;
 
 export interface AuthUserResponse {
