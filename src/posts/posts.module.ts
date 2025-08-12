@@ -1,8 +1,8 @@
 import { Module } from '@nestjs/common';
-import { PostsController } from './posts.controler';
-import { PostsService } from './posts.service';
+import { PostsController } from './controllers/posts.controler';
+import { PostsService } from './servicers/posts.service';
 import { PrismaService } from 'src/prisma.service';
-import { CommentsService } from 'src/comments/comments.service';
+import { CommentsService } from 'src/comments/servicers/comments.service';
 
 @Module({
   controllers: [PostsController],

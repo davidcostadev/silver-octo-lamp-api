@@ -1,6 +1,6 @@
 import { Controller, Get, Param } from '@nestjs/common';
-import { PostsService } from './posts.service';
-import { CommentsService } from 'src/comments/comments.service';
+import { PostsService } from '../servicers/posts.service';
+import { CommentsService } from 'src/comments/servicers/comments.service';
 
 @Controller('posts')
 export class PostsController {
