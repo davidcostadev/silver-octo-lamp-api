@@ -1,0 +1,26 @@
+services:
+  database:
+    image: postgres:17
+    restart: always
+    environment:
+      POSTGRES_PASSWORD: 123asd
+      POSTGRES_USER: root
+      POSTGRES_DB: prosigliere_dev
+    ports:
+      - '5432:5432'
+    networks:
+      - shared-network
+
+  pgweb:
+    image: sosedoff/pgweb
+    restart: always
+    ports:
+      - '8888:8081'
+    environment:
+      DATABASE_URL: postgres://root:123asd@database:5432/prosigliere_dev?sslmode=disable
+    networks:
+      - shared-network
+
+networks:
+  shared-network:
+    driver: bridge
