@@ -15,3 +15,11 @@
 ## Database schema
 
 ![/docs/mermaid-diagram-2025-08-19-120854.png](/docs/mermaid-diagram-2025-08-19-120854.png)
+
+## CI/CD flow
+
+![/docs/mermaid-diagram-2025-08-19-132545.png](/docs/mermaid-diagram-2025-08-19-132545.png)
+
+## Architecture
+
+![/docs/mermaid-diagram-2025-08-19-132346.png](/docs/mermaid-diagram-2025-08-19-132346.png)
